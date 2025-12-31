@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction to Functions - Part 2</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Print Worksheet Section -->
+    <div class="print-worksheet">
+        <div class="worksheet-header">
+            <h1>Introduction to Functions - Part 2</h1>
+            <p class="worksheet-subtitle">Domain, Range, and Variables</p>
+            <div class="worksheet-info">
+                <span>Name: _______________________</span>
+                <span>Date: _____________</span>
+                <span>Period: _______</span>
+            </div>
+            <div class="worksheet-standard">Standards: MA.8.F.1.1, MA.K12.MTR.2.1</div>
+        </div>
+
+        <div class="worksheet-section">
+            <h2>Key Concepts</h2>
+            <div class="worksheet-concept-box">
+                <p><strong>Domain:</strong> All possible INPUT values (x-values)</p>
+                <p><strong>Range:</strong> All possible OUTPUT values (y-values)</p>
+                <p><strong>Independent Variable:</strong> The input (x) - YOU choose it</p>
+                <p><strong>Dependent Variable:</strong> The output (y) - DEPENDS on x</p>
+            </div>
+        </div>
+
+        <div class="worksheet-section">
+            <h2>Part A: Domain and Range from Ordered Pairs</h2>
+            <p class="worksheet-instructions">Find the domain and range for each set.</p>
+            <div class="worksheet-problems">
+                <div class="worksheet-problem">
+                    <span class="problem-number">1.</span>
+                    <span>{(1, 4), (2, 5), (3, 6), (4, 7)}</span>
+                    <div class="answer-lines">
+                        <span>Domain: _______________________</span>
+                        <span>Range: _______________________</span>
+                    </div>
+                </div>
+                <div class="worksheet-problem">
+                    <span class="problem-number">2.</span>
+                    <span>{(0, 3), (1, 3), (2, 3), (3, 3)}</span>
+                    <div class="answer-lines">
+                        <span>Domain: _______________________</span>
+                        <span>Range: _______________________</span>
+                    </div>
+                </div>
+                <div class="worksheet-problem">
+                    <span class="problem-number">3.</span>
+                    <span>{(-2, 4), (-1, 1), (0, 0), (1, 1), (2, 4)}</span>
+                    <div class="answer-lines">
+                        <span>Domain: _______________________</span>
+                        <span>Range: _______________________</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="worksheet-section">
+            <h2>Part B: Independent and Dependent Variables</h2>
+            <p class="worksheet-instructions">Identify the independent and dependent variable in each scenario.</p>
+            <div class="worksheet-problems">
+                <div class="worksheet-problem">
+                    <span class="problem-number">4.</span>
+                    <span>The total cost depends on the number of items purchased.</span>
+                    <div class="answer-lines">
+                        <span>Independent: _______________________</span>
+                        <span>Dependent: _______________________</span>
+                    </div>
+                </div>
+                <div class="worksheet-problem">
+                    <span class="problem-number">5.</span>
+                    <span>Your grade depends on the hours you study.</span>
+                    <div class="answer-lines">
+                        <span>Independent: _______________________</span>
+                        <span>Dependent: _______________________</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="worksheet-section">
+            <h2>Part C: Domain and Range from Tables and Graphs</h2>
+            <p class="worksheet-instructions">Find the domain and range.</p>
+            <div class="worksheet-problems">
+                <div class="worksheet-problem">
+                    <span class="problem-number">6.</span>
+                    <span>Table: x(2, 4, 6, 8) → y(1, 2, 3, 4)</span>
+                    <div class="answer-lines">
+                        <span>Domain: _______________________</span>
+                        <span>Range: _______________________</span>
+                    </div>
+                </div>
+                <div class="worksheet-problem">
+                    <span class="problem-number">7.</span>
+                    <span>Graph points: (-3, 2), (-1, 0), (1, 2), (3, 4)</span>
+                    <div class="answer-lines">
+                        <span>Domain: _______________________</span>
+                        <span>Range: _______________________</span>
+                    </div>
+                </div>
+                <div class="worksheet-problem">
+                    <span class="problem-number">8-10.</span>
+                    <span>Mixed practice problems</span>
+                    <span class="answer-blank">_______</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Interactive Content -->
+    <div class="container no-print">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>Introduction to Functions - Part 2</h1>
+                <div class="standards-box">
+                    <span class="standard-tag">MA.8.F.1.1</span>
+                    <span class="standard-tag">MA.K12.MTR.2.1</span>
+                </div>
+            </div>
+            <button class="worksheet-btn" onclick="printWorksheet()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 9V2h12v7"></path>
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                    <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                Print Worksheet
+            </button>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">0%</div>
+            <div class="phase-indicators">
+                <div class="phase-dot active" data-phase="1">1</div>
+                <div class="phase-dot" data-phase="2">2</div>
+                <div class="phase-dot" data-phase="3">3</div>
+                <div class="phase-dot" data-phase="4">4</div>
+                <div class="phase-dot" data-phase="5">5</div>
+            </div>
+        </div>
+
+        <!-- Phase 1: Introduction -->
+        <div class="content-card active" id="phase1">
+            <div class="phase-header">
+                <span class="phase-number">Phase 1</span>
+                <h2>Domain, Range, and Variables</h2>
+            </div>
+
+            <div class="intro-content">
+                <div class="concept-highlight">
+                    <div class="concept-icon">
+                        <svg viewBox="0 0 120 100" width="120" height="90">
+                            <!-- Domain box -->
+                            <rect x="5" y="20" width="40" height="60" rx="5" fill="none" stroke="#0891b2" stroke-width="2"/>
+                            <text x="25" y="15" text-anchor="middle" font-size="10" fill="#0891b2" font-weight="bold">Domain</text>
+                            <text x="25" y="45" text-anchor="middle" font-size="12" fill="#0891b2">1</text>
+                            <text x="25" y="60" text-anchor="middle" font-size="12" fill="#0891b2">2</text>
+                            <text x="25" y="75" text-anchor="middle" font-size="12" fill="#0891b2">3</text>
+                            <!-- Arrows -->
+                            <path d="M45,40 L75,40" stroke="#0891b2" stroke-width="2" marker-end="url(#arrow)"/>
+                            <path d="M45,55 L75,55" stroke="#0891b2" stroke-width="2"/>
+                            <path d="M45,70 L75,70" stroke="#0891b2" stroke-width="2"/>
+                            <!-- Range box -->
+                            <rect x="75" y="20" width="40" height="60" rx="5" fill="none" stroke="#0891b2" stroke-width="2"/>
+                            <text x="95" y="15" text-anchor="middle" font-size="10" fill="#0891b2" font-weight="bold">Range</text>
+                            <text x="95" y="45" text-anchor="middle" font-size="12" fill="#0891b2">5</text>
+                            <text x="95" y="60" text-anchor="middle" font-size="12" fill="#0891b2">6</text>
+                            <text x="95" y="75" text-anchor="middle" font-size="12" fill="#0891b2">7</text>
+                        </svg>
+                    </div>
+                    <div class="concept-text">
+                        <h3>Domain and Range</h3>
+                        <p><strong>Domain</strong> = All input values (x). <strong>Range</strong> = All output values (y).</p>
+                    </div>
+                </div>
+
+                <div class="learning-objectives">
+                    <h3>Today's Learning Objectives</h3>
+                    <ul>
+                        <li>Identify the domain and range of relations and functions</li>
+                        <li>Distinguish between independent and dependent variables</li>
+                        <li>Represent domain and range as lists or inequalities</li>
+                        <li>Analyze functions in multiple representations</li>
+                    </ul>
+                </div>
+
+                <div class="key-concepts">
+                    <h3>Key Concepts</h3>
+
+                    <div class="concept-card">
+                        <div class="concept-visual">
+                            <div class="domain-range-box">
+                                <div class="dr-example">
+                                    <span class="dr-label">x-values</span>
+                                    <span class="dr-values">{1, 2, 3, 4}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="concept-info">
+                            <h4>Domain (Inputs)</h4>
+                            <p>The set of all possible x-values (inputs).</p>
+                            <p class="example">List all the first numbers in each ordered pair!</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-visual">
+                            <div class="domain-range-box range">
+                                <div class="dr-example">
+                                    <span class="dr-label">y-values</span>
+                                    <span class="dr-values">{5, 6, 7, 8}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="concept-info">
+                            <h4>Range (Outputs)</h4>
+                            <p>The set of all possible y-values (outputs).</p>
+                            <p class="example">List all the second numbers in each ordered pair!</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-visual">
+                            <div class="variable-box">
+                                <div class="var-item independent">
+                                    <span class="var-label">Independent</span>
+                                    <span class="var-symbol">x</span>
+                                </div>
+                                <div class="var-arrow">→</div>
+                                <div class="var-item dependent">
+                                    <span class="var-label">Dependent</span>
+                                    <span class="var-symbol">y</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="concept-info">
+                            <h4>Variables</h4>
+                            <p><strong>Independent (x):</strong> You choose this value.</p>
+                            <p><strong>Dependent (y):</strong> This value depends on x.</p>
+                        </div>
+                    </div>
+
+                    <div class="formula-highlight">
+                        <h4>Real-World Example</h4>
+                        <div class="formula-box">Hours worked → Money earned</div>
+                        <p class="formula-note">Hours = Independent (you choose). Money = Dependent (depends on hours).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="nav-btn secondary" disabled>Previous</button>
+                <button class="nav-btn primary" onclick="nextPhase()">Continue to Video</button>
+            </div>
+        </div>
+
+        <!-- Phase 2: Video -->
+        <div class="content-card" id="phase2">
+            <div class="phase-header">
+                <span class="phase-number">Phase 2</span>
+                <h2>Video Lesson</h2>
+            </div>
+
+            <div class="video-container">
+                <iframe
+                    src="https://www.youtube.com/embed/VIDEO_ID_HERE"
+                    title="Domain and Range"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="video-notes">
+                <h3>Key Takeaways</h3>
+                <ul>
+                    <li>Domain = set of all x-values (inputs)</li>
+                    <li>Range = set of all y-values (outputs)</li>
+                    <li>Independent variable = what you control (input)</li>
+                    <li>Dependent variable = what changes based on input (output)</li>
+                </ul>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="nav-btn secondary" onclick="prevPhase()">Previous</button>
+                <button class="nav-btn primary" onclick="nextPhase()">Continue to Practice</button>
+            </div>
+        </div>
+
+        <!-- Phase 3: Guided Practice -->
+        <div class="content-card" id="phase3">
+            <div class="phase-header">
+                <span class="phase-number">Phase 3</span>
+                <h2>Guided Practice</h2>
+            </div>
+
+            <p class="phase-description">Work through these exercises step by step. Complete all 4 exercises to continue.</p>
+
+            <!-- Exercise 1: Domain and Range from Ordered Pairs -->
+            <div class="exercise-container" id="exercise1">
+                <div class="exercise-header">
+                    <span class="exercise-number">Exercise 1</span>
+                    <h3>Domain and Range from Ordered Pairs</h3>
+                </div>
+
+                <div class="problem-display">
+                    <div class="relation-display">
+                        <div class="ordered-pairs">
+                            {(2, 5), (4, 10), (6, 15), (8, 20)}
+                        </div>
+                    </div>
+                    <div class="problem-text">
+                        <p>Find the domain and range of this relation.</p>
+                        <p class="hint">Domain = x-values, Range = y-values</p>
+                    </div>
+                </div>
+
+                <div class="step-container visible active" id="ex1-step1">
+                    <div class="step-header">
+                        <span class="step-badge">Step 1</span>
+                        <span>List all the x-values (first number in each pair). What is the domain?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="choice-group">
+                            <button class="choice-btn" onclick="checkStep1Ex1('a')">{5, 10, 15, 20}</button>
+                            <button class="choice-btn" onclick="checkStep1Ex1('b')">{2, 4, 6, 8}</button>
+                            <button class="choice-btn" onclick="checkStep1Ex1('c')">{2, 5, 4, 10}</button>
+                        </div>
+                        <span class="result-badge" id="ex1-result1"></span>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex1-step2">
+                    <div class="step-header">
+                        <span class="step-badge">Step 2</span>
+                        <span>Now list all the y-values (second number in each pair). What is the range?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="choice-group">
+                            <button class="choice-btn" onclick="checkStep2Ex1('a')">{2, 4, 6, 8}</button>
+                            <button class="choice-btn" onclick="checkStep2Ex1('b')">{5, 10, 15, 20}</button>
+                            <button class="choice-btn" onclick="checkStep2Ex1('c')">{2, 5, 10, 20}</button>
+                        </div>
+                        <span class="result-badge" id="ex1-result2"></span>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex1-step3">
+                    <div class="step-header complete">
+                        <span class="step-badge success">Complete!</span>
+                        <span>Domain: {2, 4, 6, 8} and Range: {5, 10, 15, 20}</span>
+                    </div>
+                    <button class="continue-btn" onclick="completeExercise(1)">Continue to Exercise 2</button>
+                </div>
+            </div>
+
+            <!-- Exercise 2: Domain and Range from Table -->
+            <div class="exercise-container" id="exercise2" style="display: none;">
+                <div class="exercise-header">
+                    <span class="exercise-number">Exercise 2</span>
+                    <h3>Domain and Range from a Table</h3>
+                </div>
+
+                <div class="problem-display">
+                    <div class="relation-display">
+                        <table class="value-table">
+                            <tr><th>x</th><td>-2</td><td>0</td><td>2</td><td>4</td></tr>
+                            <tr><th>y</th><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+                        </table>
+                    </div>
+                    <div class="problem-text">
+                        <p>Find the domain and range from this table.</p>
+                        <p class="hint">Notice: What's special about the y-values?</p>
+                    </div>
+                </div>
+
+                <div class="step-container visible active" id="ex2-step1">
+                    <div class="step-header">
+                        <span class="step-badge">Step 1</span>
+                        <span>What is the domain (all x-values)?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="choice-group">
+                            <button class="choice-btn" onclick="checkStep1Ex2('a')">{1}</button>
+                            <button class="choice-btn" onclick="checkStep1Ex2('b')">{-2, 0, 2, 4}</button>
+                            <button class="choice-btn" onclick="checkStep1Ex2('c')">{-2, 0, 1, 2, 4}</button>
+                        </div>
+                        <span class="result-badge" id="ex2-result1"></span>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex2-step2">
+                    <div class="step-header">
+                        <span class="step-badge">Step 2</span>
+                        <span>What is the range? (Remember: don't repeat values!)</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="choice-group">
+                            <button class="choice-btn" onclick="checkStep2Ex2('a')">{1}</button>
+                            <button class="choice-btn" onclick="checkStep2Ex2('b')">{1, 1, 1, 1}</button>
+                            <button class="choice-btn" onclick="checkStep2Ex2('c')">{-2, 0, 2, 4}</button>
+                        </div>
+                        <span class="result-badge" id="ex2-result2"></span>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex2-step3">
+                    <div class="step-header complete">
+                        <span class="step-badge success">Complete!</span>
+                        <span>Domain: {-2, 0, 2, 4} and Range: {1} (just one value!)</span>
+                    </div>
+                    <button class="continue-btn" onclick="completeExercise(2)">Continue to Exercise 3</button>
+                </div>
+            </div>
+
+            <!-- Exercise 3: Independent and Dependent Variables -->
+            <div class="exercise-container" id="exercise3" style="display: none;">
+                <div class="exercise-header">
+                    <span class="exercise-number">Exercise 3</span>
+                    <h3>Independent and Dependent Variables</h3>
+                </div>
+
+                <div class="problem-display">
+                    <div class="relation-display scenario">
+                        <div class="scenario-text">
+                            "The distance you travel depends on how long you drive."
+                        </div>
+                    </div>
+                    <div class="problem-text">
+                        <p>Identify the independent and dependent variables.</p>
+                        <p class="hint">What do YOU control? What DEPENDS on your choice?</p>
+                    </div>
+                </div>
+
+                <div class="step-container visible active" id="ex3-step1">
+                    <div class="step-header">
+                        <span class="step-badge">Step 1</span>
+                        <span>Which variable do YOU control (choose)?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="choice-group">
+                            <button class="choice-btn" onclick="checkStep1Ex3('a')">Distance traveled</button>
+                            <button class="choice-btn" onclick="checkStep1Ex3('b')">Time driving</button>
+                        </div>
+                        <span class="result-badge" id="ex3-result1"></span>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex3-step2">
+                    <div class="step-header">
+                        <span class="step-badge">Step 2</span>
+                        <span>So what is the DEPENDENT variable (depends on your choice)?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="choice-group">
+                            <button class="choice-btn" onclick="checkStep2Ex3('a')">Distance traveled</button>
+                            <button class="choice-btn" onclick="checkStep2Ex3('b')">Time driving</button>
+                        </div>
+                        <span class="result-badge" id="ex3-result2"></span>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex3-step3">
+                    <div class="step-header complete">
+                        <span class="step-badge success">Complete!</span>
+                        <span>Independent: Time. Dependent: Distance (depends on time!)</span>
+                    </div>
+                    <button class="continue-btn" onclick="completeExercise(3)">Continue to Exercise 4</button>
+                </div>
+            </div>
+
+            <!-- Exercise 4: Domain and Range from Graph -->
+            <div class="exercise-container" id="exercise4" style="display: none;">
+                <div class="exercise-header">
+                    <span class="exercise-number">Exercise 4</span>
+                    <h3>Domain and Range from a Graph</h3>
+                </div>
+
+                <div class="problem-display">
+                    <div class="relation-display">
+                        <svg viewBox="0 0 200 150" width="200" height="150" class="graph-svg">
+                            <!-- Grid -->
+                            <defs>
+                                <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="0.5"/>
+                                </pattern>
+                            </defs>
+                            <rect x="20" y="10" width="160" height="120" fill="url(#grid)"/>
+                            <!-- Axes -->
+                            <line x1="20" y1="130" x2="180" y2="130" stroke="#64748b" stroke-width="1"/>
+                            <line x1="100" y1="10" x2="100" y2="130" stroke="#64748b" stroke-width="1"/>
+                            <!-- Points -->
+                            <circle cx="40" cy="110" r="6" fill="#0891b2"/>
+                            <circle cx="60" cy="90" r="6" fill="#0891b2"/>
+                            <circle cx="100" cy="70" r="6" fill="#0891b2"/>
+                            <circle cx="140" cy="50" r="6" fill="#0891b2"/>
+                            <circle cx="160" cy="30" r="6" fill="#0891b2"/>
+                            <!-- Labels -->
+                            <text x="40" y="145" text-anchor="middle" font-size="10" fill="#64748b">-3</text>
+                            <text x="60" y="145" text-anchor="middle" font-size="10" fill="#64748b">-2</text>
+                            <text x="100" y="145" text-anchor="middle" font-size="10" fill="#64748b">0</text>
+                            <text x="140" y="145" text-anchor="middle" font-size="10" fill="#64748b">2</text>
+                            <text x="160" y="145" text-anchor="middle" font-size="10" fill="#64748b">3</text>
+                        </svg>
+                    </div>
+                    <div class="problem-text">
+                        <p>Find the domain and range from the graphed points.</p>
+                        <p class="hint">Points are at: (-3, 1), (-2, 2), (0, 3), (2, 4), (3, 5)</p>
+                    </div>
+                </div>
+
+                <div class="step-container visible active" id="ex4-step1">
+                    <div class="step-header">
+                        <span class="step-badge">Step 1</span>
+                        <span>What is the domain (all x-values of the points)?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="choice-group">
+                            <button class="choice-btn" onclick="checkStep1Ex4('a')">{1, 2, 3, 4, 5}</button>
+                            <button class="choice-btn" onclick="checkStep1Ex4('b')">{-3, -2, 0, 2, 3}</button>
+                            <button class="choice-btn" onclick="checkStep1Ex4('c')">{-3, -2, -1, 0, 1, 2, 3}</button>
+                        </div>
+                        <span class="result-badge" id="ex4-result1"></span>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex4-step2">
+                    <div class="step-header">
+                        <span class="step-badge">Step 2</span>
+                        <span>What is the range (all y-values of the points)?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="choice-group">
+                            <button class="choice-btn" onclick="checkStep2Ex4('a')">{-3, -2, 0, 2, 3}</button>
+                            <button class="choice-btn" onclick="checkStep2Ex4('b')">{1, 2, 3, 4, 5}</button>
+                            <button class="choice-btn" onclick="checkStep2Ex4('c')">{0, 1, 2, 3, 4, 5}</button>
+                        </div>
+                        <span class="result-badge" id="ex4-result2"></span>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex4-step3">
+                    <div class="step-header complete">
+                        <span class="step-badge success">Complete!</span>
+                        <span>Domain: {-3, -2, 0, 2, 3} and Range: {1, 2, 3, 4, 5}</span>
+                    </div>
+                    <button class="continue-btn" onclick="completeExercise(4)">Continue to Independent Practice</button>
+                </div>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="nav-btn secondary" onclick="prevPhase()">Previous</button>
+                <button class="nav-btn primary" onclick="nextPhase()" id="phase3Next" disabled>Continue</button>
+            </div>
+        </div>
+
+        <!-- Phase 4: Independent Practice -->
+        <div class="content-card" id="phase4">
+            <div class="phase-header">
+                <span class="phase-number">Phase 4</span>
+                <h2>Independent Practice</h2>
+            </div>
+
+            <p class="phase-description">Answer each question. Score: <span id="independentScore">0</span>/10</p>
+
+            <div class="independent-grid">
+                <div class="independent-problem">
+                    <span class="problem-number">1</span>
+                    <div class="problem-content">
+                        <p>{(1, 4), (2, 5), (3, 6), (4, 7)}</p>
+                        <p class="sub-question">What is the domain?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(1, 'a')">{4,5,6,7}</button>
+                            <button class="choice-btn small" onclick="checkIndependent(1, 'b')">{1,2,3,4}</button>
+                            <span class="result-icon" id="ind1-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">2</span>
+                    <div class="problem-content">
+                        <p>{(1, 4), (2, 5), (3, 6), (4, 7)}</p>
+                        <p class="sub-question">What is the range?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(2, 'a')">{4,5,6,7}</button>
+                            <button class="choice-btn small" onclick="checkIndependent(2, 'b')">{1,2,3,4}</button>
+                            <span class="result-icon" id="ind2-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">3</span>
+                    <div class="problem-content">
+                        <p>{(0, 3), (1, 3), (2, 3), (3, 3)}</p>
+                        <p class="sub-question">What is the range?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(3, 'a')">{0,1,2,3}</button>
+                            <button class="choice-btn small" onclick="checkIndependent(3, 'b')">{3}</button>
+                            <span class="result-icon" id="ind3-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">4</span>
+                    <div class="problem-content">
+                        <p>"Your test score depends on hours studied."</p>
+                        <p class="sub-question">What is the independent variable?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(4, 'a')">Hours</button>
+                            <button class="choice-btn small" onclick="checkIndependent(4, 'b')">Score</button>
+                            <span class="result-icon" id="ind4-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">5</span>
+                    <div class="problem-content">
+                        <p>"The cost depends on the number of tickets."</p>
+                        <p class="sub-question">What is the dependent variable?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(5, 'a')">Tickets</button>
+                            <button class="choice-btn small" onclick="checkIndependent(5, 'b')">Cost</button>
+                            <span class="result-icon" id="ind5-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">6</span>
+                    <div class="problem-content">
+                        <p>Table: x(2, 4, 6, 8) → y(1, 2, 3, 4)</p>
+                        <p class="sub-question">What is the domain?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(6, 'a')">{2,4,6,8}</button>
+                            <button class="choice-btn small" onclick="checkIndependent(6, 'b')">{1,2,3,4}</button>
+                            <span class="result-icon" id="ind6-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">7</span>
+                    <div class="problem-content">
+                        <p>{(-2, 4), (-1, 1), (0, 0), (1, 1), (2, 4)}</p>
+                        <p class="sub-question">What is the range?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(7, 'a')">{-2,-1,0,1,2}</button>
+                            <button class="choice-btn small" onclick="checkIndependent(7, 'b')">{0,1,4}</button>
+                            <span class="result-icon" id="ind7-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">8</span>
+                    <div class="problem-content">
+                        <p>"Plant height depends on days of sunlight."</p>
+                        <p class="sub-question">What is the independent variable?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(8, 'a')">Days</button>
+                            <button class="choice-btn small" onclick="checkIndependent(8, 'b')">Height</button>
+                            <span class="result-icon" id="ind8-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">9</span>
+                    <div class="problem-content">
+                        <p>Graph points: (1,2), (2,4), (3,6), (4,8)</p>
+                        <p class="sub-question">What is the domain?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(9, 'a')">{1,2,3,4}</button>
+                            <button class="choice-btn small" onclick="checkIndependent(9, 'b')">{2,4,6,8}</button>
+                            <span class="result-icon" id="ind9-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">10</span>
+                    <div class="problem-content">
+                        <p>Graph points: (1,2), (2,4), (3,6), (4,8)</p>
+                        <p class="sub-question">What is the range?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(10, 'a')">{1,2,3,4}</button>
+                            <button class="choice-btn small" onclick="checkIndependent(10, 'b')">{2,4,6,8}</button>
+                            <span class="result-icon" id="ind10-result"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="final-score" id="finalScore" style="display: none;">
+                <h3>Practice Complete!</h3>
+                <p>Your Score: <span id="finalScoreNumber"></span></p>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="nav-btn secondary" onclick="prevPhase()">Previous</button>
+                <button class="nav-btn primary" onclick="nextPhase()" id="phase4Next" disabled>Complete Lesson</button>
+            </div>
+        </div>
+
+        <!-- Phase 5: Completion -->
+        <div class="content-card" id="phase5">
+            <div class="phase-header">
+                <span class="phase-number">Phase 5</span>
+                <h2>Lesson Complete!</h2>
+            </div>
+
+            <div class="completion-content">
+                <div class="completion-icon">
+                    <svg viewBox="0 0 100 100" width="100" height="100">
+                        <circle cx="50" cy="50" r="45" fill="#0891b2" opacity="0.2"/>
+                        <text x="50" y="40" text-anchor="middle" font-size="12" fill="#0891b2" font-weight="bold">Domain</text>
+                        <text x="50" y="55" text-anchor="middle" font-size="20" fill="#0891b2">→</text>
+                        <text x="50" y="70" text-anchor="middle" font-size="12" fill="#0891b2" font-weight="bold">Range</text>
+                        <path d="M35,75 L45,85 L70,55" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <h3>Congratulations!</h3>
+                <p>You've completed Introduction to Functions - Part 2!</p>
+
+                <div class="summary-box">
+                    <h4>What You Learned:</h4>
+                    <ul>
+                        <li>Domain = all x-values (inputs)</li>
+                        <li>Range = all y-values (outputs)</li>
+                        <li>Independent variable = what you choose (x)</li>
+                        <li>Dependent variable = what depends on your choice (y)</li>
+                    </ul>
+                </div>
+
+                <div class="score-summary">
+                    <h4>Your Results</h4>
+                    <div class="score-details">
+                        <div class="score-item">
+                            <span class="score-label">Guided Practice</span>
+                            <span class="score-value">4/4</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="score-label">Independent Practice</span>
+                            <span class="score-value" id="finalIndScore">0/10</span>
+                        </div>
+                        <div class="score-item total">
+                            <span class="score-label">Overall Score</span>
+                            <span class="score-value" id="overallScore">4/14</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="print-summary">
+                    <p><strong>Standards:</strong> MA.8.F.1.1, MA.K12.MTR.2.1</p>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="printResults()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 9V2h12v7"></path>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                            <rect x="6" y="14" width="12" height="8"></rect>
+                        </svg>
+                        Print Results
+                    </button>
+                    <button class="action-btn secondary" onclick="restartLesson()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                            <path d="M3 3v5h5"></path>
+                        </svg>
+                        Restart Lesson
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Print Results Section -->
+    <div class="print-results">
+        <div class="results-header">
+            <h1>Introduction to Functions - Part 2</h1>
+            <p>Student Results</p>
+            <div class="results-info">
+                <span>Name: _______________________</span>
+                <span>Date: _____________</span>
+            </div>
+            <div class="results-standard">Standards: MA.8.F.1.1, MA.K12.MTR.2.1</div>
+        </div>
+
+        <div class="results-section">
+            <h2>Guided Practice: 4/4</h2>
+            <p class="results-note">All guided exercises completed successfully.</p>
+        </div>
+
+        <div class="results-section">
+            <h2>Independent Practice Results</h2>
+            <div id="printIndependentResults"></div>
+        </div>
+
+        <div class="results-final">
+            <h2>Final Score: <span id="printFinalScore"></span></h2>
+            <p>Percentage: <span id="printPercentage"></span></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
