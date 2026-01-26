@@ -570,7 +570,7 @@
                 <h2>Independent Practice</h2>
             </div>
 
-            <p class="phase-description">Answer each question. Score: <span id="independentScore">0</span>/10</p>
+            <p class="phase-description">Answer each question. Score: <span id="independentScore">0</span>/20</p>
 
             <div class="independent-grid">
                 <div class="independent-problem">
@@ -702,6 +702,136 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">11</span>
+                    <div class="problem-content">
+                        <p>{(5, 10), (6, 11), (7, 12), (8, 13)}</p>
+                        <p class="sub-question">What is the domain?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(11, 'a')">{10,11,12,13}</button>
+                            <button class="choice-btn small" onclick="checkIndependent(11, 'b')">{5,6,7,8}</button>
+                            <span class="result-icon" id="ind11-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">12</span>
+                    <div class="problem-content">
+                        <p>{(5, 10), (6, 11), (7, 12), (8, 13)}</p>
+                        <p class="sub-question">What is the range?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(12, 'a')">{10,11,12,13}</button>
+                            <button class="choice-btn small" onclick="checkIndependent(12, 'b')">{5,6,7,8}</button>
+                            <span class="result-icon" id="ind12-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">13</span>
+                    <div class="problem-content">
+                        <p>{(0, 0), (1, 1), (2, 2), (3, 3)}</p>
+                        <p class="sub-question">What is the domain?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(13, 'a')">{0,1,2,3}</button>
+                            <button class="choice-btn small" onclick="checkIndependent(13, 'b')">{0,1,4,9}</button>
+                            <span class="result-icon" id="ind13-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">14</span>
+                    <div class="problem-content">
+                        <p>"The distance traveled depends on your speed."</p>
+                        <p class="sub-question">What is the independent variable?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(14, 'a')">Speed</button>
+                            <button class="choice-btn small" onclick="checkIndependent(14, 'b')">Distance</button>
+                            <span class="result-icon" id="ind14-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">15</span>
+                    <div class="problem-content">
+                        <p>"The temperature depends on the time of day."</p>
+                        <p class="sub-question">What is the dependent variable?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(15, 'a')">Time</button>
+                            <button class="choice-btn small" onclick="checkIndependent(15, 'b')">Temperature</button>
+                            <span class="result-icon" id="ind15-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">16</span>
+                    <div class="problem-content">
+                        <p>Table: x(1, 3, 5, 7) → y(2, 6, 10, 14)</p>
+                        <p class="sub-question">What is the range?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(16, 'a')">{1,3,5,7}</button>
+                            <button class="choice-btn small" onclick="checkIndependent(16, 'b')">{2,6,10,14}</button>
+                            <span class="result-icon" id="ind16-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">17</span>
+                    <div class="problem-content">
+                        <p>{(0, 5), (2, 5), (4, 5), (6, 5)}</p>
+                        <p class="sub-question">What is the domain?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(17, 'a')">{0,2,4,6}</button>
+                            <button class="choice-btn small" onclick="checkIndependent(17, 'b')">{5}</button>
+                            <span class="result-icon" id="ind17-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">18</span>
+                    <div class="problem-content">
+                        <p>"Your pay depends on the hours you work."</p>
+                        <p class="sub-question">What is the dependent variable?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(18, 'a')">Hours</button>
+                            <button class="choice-btn small" onclick="checkIndependent(18, 'b')">Pay</button>
+                            <span class="result-icon" id="ind18-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">19</span>
+                    <div class="problem-content">
+                        <p>Graph points: (0,1), (1,3), (2,5), (3,7)</p>
+                        <p class="sub-question">What is the range?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(19, 'a')">{0,1,2,3}</button>
+                            <button class="choice-btn small" onclick="checkIndependent(19, 'b')">{1,3,5,7}</button>
+                            <span class="result-icon" id="ind19-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">20</span>
+                    <div class="problem-content">
+                        <p>Graph points: (0,1), (1,3), (2,5), (3,7)</p>
+                        <p class="sub-question">What is the domain?</p>
+                        <div class="input-row">
+                            <button class="choice-btn small" onclick="checkIndependent(20, 'a')">{0,1,2,3}</button>
+                            <button class="choice-btn small" onclick="checkIndependent(20, 'b')">{1,3,5,7}</button>
+                            <span class="result-icon" id="ind20-result"></span>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div class="final-score" id="finalScore" style="display: none;">
@@ -755,11 +885,11 @@
                         </div>
                         <div class="score-item">
                             <span class="score-label">Independent Practice</span>
-                            <span class="score-value" id="finalIndScore">0/10</span>
+                            <span class="score-value" id="finalIndScore">0/20</span>
                         </div>
                         <div class="score-item total">
                             <span class="score-label">Overall Score</span>
-                            <span class="score-value" id="overallScore">4/14</span>
+                            <span class="score-value" id="overallScore">4/24</span>
                         </div>
                     </div>
                 </div>
